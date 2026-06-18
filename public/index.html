@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Distribuído</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Usuários Online</h2>
+      <ul id="usuarios"></ul>
+    </aside>
+
+    <main class="chat">
+      <header>
+        <h1>Chat Distribuído em Tempo Real</h1>
+        <p>Node.js + Socket.IO</p>
+      </header>
+
+      <section id="login">
+        <h2>Entrar no Chat</h2>
+        <input type="text" id="nome" placeholder="Digite seu nome" />
+        <button onclick="entrarNoChat()">Entrar</button>
+      </section>
+
+      <section id="areaChat" class="oculto">
+        <div id="mensagens"></div>
+
+        <div class="formMensagem">
+          <input type="text" id="mensagem" placeholder="Digite sua mensagem..." />
+          <button onclick="enviarMensagem()">Enviar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
