@@ -10,12 +10,13 @@ Além do chat, o sistema disponibiliza uma API REST para consulta do estado da a
 
 ---
 
-## Informações do Aluno
+## Informações do Projeto
 
-**Nome:** Marcelo Augusto Pereira Barreto
-**RA:** 1282423073
 **Disciplina:** Sistemas Distribuídos
+
 **Projeto:** Chat Distribuído em Tempo Real
+
+**Desenvolvedor:** Marcelo Augusto Pereira Barreto
 
 ---
 
@@ -34,8 +35,8 @@ Além do chat, o sistema disponibiliza uma API REST para consulta do estado da a
 * Node.js
 * Express
 * Socket.IO
-* HTML
-* CSS
+* HTML5
+* CSS3
 * JavaScript
 
 ---
@@ -43,29 +44,61 @@ Além do chat, o sistema disponibiliza uma API REST para consulta do estado da a
 ## Arquitetura do Sistema
 
 ```text
-Cliente A
-    │
-    ▼
+Cliente A (Navegador)
+          │
+          ▼
+Frontend Web
+(HTML/CSS/JavaScript)
+          │
+          ▼
 Servidor Node.js
-    ▲
-    │
-Cliente B
-
-+
-API REST
-/api/status
+ + Express
+ + Socket.IO
+          │
+          ├── API REST (/api/status)
+          │
+          ▼
+Cliente B (Navegador)
 ```
 
 ---
 
 ## Funcionamento
 
-1. O usuário acessa o sistema pelo navegador.
-2. O cliente se conecta ao servidor utilizando Socket.IO.
-3. As mensagens são enviadas para o servidor.
+1. O usuário acessa o sistema através do navegador.
+2. O cliente estabelece conexão com o servidor utilizando Socket.IO.
+3. As mensagens são enviadas ao servidor.
 4. O servidor distribui as mensagens para todos os clientes conectados.
-5. A API REST permite consultar informações sobre o sistema.
-6. Os usuários conectados podem visualizar mensagens em tempo real sem necessidade de atualizar a página.
+5. A lista de usuários online é atualizada automaticamente.
+6. A API REST permite consultar informações sobre o sistema.
+
+---
+
+## Demonstração
+
+O sistema permite:
+
+* Conexão simultânea de múltiplos usuários;
+* Troca de mensagens em tempo real;
+* Atualização automática da lista de usuários online;
+* Consulta do status do sistema através da API REST.
+
+Durante os testes realizados, dois usuários ("Marcelin" e "Jessica") foram conectados simultaneamente ao sistema para validação da troca de mensagens em tempo real e do funcionamento da API REST.
+
+---
+
+## Demonstração em Vídeo
+
+Caso ocorra algum problema durante a apresentação, uma demonstração completa do sistema pode ser visualizada através do vídeo abaixo:
+
+[ https://youtu.be/eL0nZWiuM50 ]
+
+O vídeo apresenta:
+
+* Conexão simultânea de múltiplos usuários;
+* Troca de mensagens em tempo real;
+* Atualização automática da lista de usuários online;
+* Funcionamento da API REST `/api/status`.
 
 ---
 
@@ -98,50 +131,37 @@ GET /api/status
 
 O projeto apresenta características de sistemas distribuídos porque:
 
-* Possui múltiplos clientes conectados simultaneamente.
-* Os componentes se comunicam através da rede.
-* Existe um servidor responsável pela coordenação da comunicação.
-* As mensagens são distribuídas em tempo real para todos os clientes conectados.
-* Possui uma API REST para disponibilização de informações do sistema.
-* Permite compartilhamento de informações entre diferentes nós da aplicação.
-* Utiliza comunicação cliente-servidor através de protocolos de rede.
-
----
-
-## Demonstração
-
-O sistema permite:
-
-* Conexão simultânea de múltiplos usuários.
-* Envio de mensagens em tempo real.
-* Recebimento instantâneo de mensagens.
-* Visualização de usuários online.
-* Consulta de status através da API REST.
-* Atualização dinâmica da interface sem recarregamento da página.
+* Possui múltiplos clientes conectados simultaneamente;
+* Os clientes se comunicam através da rede;
+* Existe um servidor central responsável pela coordenação das mensagens;
+* A comunicação ocorre em tempo real utilizando Socket.IO;
+* O sistema disponibiliza uma API REST para compartilhamento de informações;
+* Os componentes trabalham de forma integrada para fornecer um único serviço ao usuário;
+* A comunicação ocorre por meio de protocolos de rede, permitindo que diferentes dispositivos utilizem o sistema simultaneamente.
 
 ---
 
 ## Como Executar
 
-Instalar dependências:
+### Instalar dependências
 
 ```bash
 npm install
 ```
 
-Executar servidor:
+### Executar o servidor
 
 ```bash
 node server.js
 ```
 
-Acessar:
+### Acessar o sistema
 
 ```text
 http://localhost:3000
 ```
 
-API:
+### Acessar a API
 
 ```text
 http://localhost:3000/api/status
@@ -151,4 +171,14 @@ http://localhost:3000/api/status
 
 ## Considerações Finais
 
-Este projeto demonstra na prática conceitos fundamentais de Sistemas Distribuídos, incluindo comunicação em rede, sincronização de informações entre clientes e gerenciamento centralizado de conexões. A utilização de Node.js, Express e Socket.IO possibilita uma solução simples, eficiente e adequada para aplicações de comunicação em tempo real.
+Este projeto demonstra na prática conceitos fundamentais de Sistemas Distribuídos, incluindo comunicação em rede, sincronização de informações entre clientes e gerenciamento centralizado de conexões.
+
+A utilização de Node.js, Express e Socket.IO possibilita uma solução simples, eficiente e adequada para aplicações de comunicação em tempo real.
+
+---
+
+## Autor
+
+Marcelo Augusto Pereira Barreto
+
+Projeto desenvolvido para a disciplina de Sistemas Distribuídos.
